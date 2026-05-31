@@ -1,0 +1,49 @@
+[user]
+    # set name and email outside of dotfiles, in ~/.gitconfig.local
+
+[init]
+    defaultBranch = main
+
+[pull]
+    rebase = true
+
+[push]
+    autoSetupRemote = true
+    default = simple
+
+[fetch]
+    prune = true
+
+[diff]
+    algorithm = histogram
+    colorMoved = default
+
+[merge]
+    conflictStyle = zdiff3
+
+[rebase]
+    autoStash = true
+    autoSquash = true
+
+[color]
+    ui = auto
+
+[alias]
+    s = status -sb
+    co = checkout
+    br = branch
+    cm = commit -m
+    last = log -1 HEAD --stat
+    unstage = reset HEAD --
+    amend = commit --amend --no-edit
+    pushf = push --force-with-lease
+    graph = log --oneline --graph --decorate --all -30
+
+    # Spanish/English aliases
+    estado = status -sb
+    historia = log --oneline -20
+    rama = branch
+    cambiar = checkout
+
+[include]
+    path = ~/.gitconfig.local
