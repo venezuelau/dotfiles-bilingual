@@ -1,0 +1,43 @@
+" Minimal vim config for prose + code, US-keyboard typing Spanish.
+
+set nocompatible
+syntax on
+filetype plugin indent on
+
+set encoding=utf-8
+set fileencoding=utf-8
+
+" Sensible defaults
+set number
+set ruler
+set incsearch
+set hlsearch
+set ignorecase
+set smartcase
+set expandtab
+set shiftwidth=4
+set softtabstop=4
+set tabstop=4
+set autoindent
+
+" Spanish-specific niceties
+set spelllang=es,en   " press z= on a misspelled word
+inoremap aa á
+inoremap ee é
+inoremap ii í
+inoremap oo ó
+inoremap uu ú
+inoremap nn ñ
+inoremap ?? ¿
+inoremap !! ¡
+inoremap "u ü
+" These are abbreviations only triggered after a space; vim's iabbrev would be
+" cleaner but breaks with bilingual editing. Use unicode-input plugin if you
+" need real input methods.
+
+" UI
+set background=dark
+set cursorline
+set scrolloff=4
+set wildmenu
+set showcmd
