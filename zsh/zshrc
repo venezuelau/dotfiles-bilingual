@@ -1,0 +1,39 @@
+# Source from ~/.zshrc:
+#   source ~/dotfiles-bilingual/zsh/zshrc
+
+# History
+HISTFILE=~/.zsh_history
+HISTSIZE=10000
+SAVEHIST=10000
+setopt SHARE_HISTORY HIST_IGNORE_DUPS HIST_IGNORE_SPACE
+
+# Completion
+autoload -Uz compinit
+compinit
+zstyle ':completion:*' menu select
+zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
+
+# Useful options
+setopt AUTO_CD
+setopt EXTENDED_GLOB
+setopt INTERACTIVE_COMMENTS
+setopt NO_BEEP
+
+# Same aliases as bash side
+[ -f "$HOME/dotfiles-bilingual/bash/aliases.sh" ] && source "$HOME/dotfiles-bilingual/bash/aliases.sh"
+
+# Locale (default to es_ES, comment out if you prefer en_US default)
+export LANG=es_ES.UTF-8
+export LC_ALL=es_ES.UTF-8
+
+# Editor
+export EDITOR=${EDITOR:-vim}
+export VISUAL=$EDITOR
+
+# A lightweight prompt that includes git branch
+autoload -Uz vcs_info
+precmd() { vcs_info }
+zstyle ':vcs_info:*' enable git
+zstyle ':vcs_info:git:*' formats ' (%b)'
+setopt PROMPT_SUBST
+PROMPT='%F{cyan}%~%f%F{green}${vcs_info_msg_0_}%f %# '
